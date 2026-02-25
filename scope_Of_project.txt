@@ -1,0 +1,9 @@
+
+I want to create application .Net Framework 4.8.1, ASP.net MVC, C#, jQuery, CSS.
+User will Upload files in to this application. 
+Here we have two dropdown list box. 
+1. County dropdown list box
+2. City Dropdown list box
+3. upload files control
+4. display html table to display uploaded files details. 
+5. Please give me project solution.

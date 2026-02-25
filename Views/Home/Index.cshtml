@@ -1,0 +1,75 @@
+@model UploadFiles_MVC.Models.FileUploadViewModel
+
+@{
+    ViewBag.Title = "Home";
+}
+
+<h1>File Upload</h1>
+
+<div class="upload-form">
+    <div class="form-group">
+        <label for="countySelect">County</label>
+        <select id="countySelect" name="countyId">
+            <option value="">-- Select County --</option>
+            @foreach (var county in Model.Counties)
+            {
+                <option value="@county.Id">@county.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="citySelect">City</label>
+        <select id="citySelect" name="cityId" disabled>
+            <option value="">-- Select City --</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="fileInput">File</label>
+        <input type="file" id="fileInput" name="file" />
+    </div>
+
+    <button id="uploadBtn" type="button" class="btn" disabled>Upload</button>
+    <span id="statusMessage" class="status-message"></span>
+</div>
+
+<h2>Uploaded Files</h2>
+
+<table id="filesTable">
+    <thead>
+        <tr>
+            <th>File Name</th>
+            <th>File Size</th>
+            <th>County</th>
+            <th>City</th>
+            <th>Upload Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var file in Model.UploadedFiles)
+        {
+            <tr>
+                <td>@file.FileName</td>
+                <td>@FormatFileSize(file.FileSize)</td>
+                <td>@file.County</td>
+                <td>@file.City</td>
+                <td>@file.UploadDate.ToString("MM/dd/yyyy hh:mm tt")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.UploadedFiles.Any())
+{
+    <p id="noFilesMessage" class="no-files">No files uploaded yet.</p>
+}
+
+@functions {
+    string FormatFileSize(long bytes)
+    {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024.0).ToString("F1") + " KB";
+        return (bytes / (1024.0 * 1024.0)).ToString("F1") + " MB";
+    }
+}
